@@ -54,6 +54,11 @@ jobs:
       - name: Build docs
         run: gleam docs build
 
+      - name: Check the links in the docs
+        uses: arizona-framework/.github/.github/actions/check-doc-links@8cd6f52f959d326db71ee009948465724b29a25c # main
+        with:
+          folder: build/dev/docs/wisp_roadrunner
+
       - name: Check the Hex package
         uses: arizona-framework/.github/.github/actions/check-package@cd7de4e63d5b08ad69406cc33471db7cb3029432 # main
         with:
