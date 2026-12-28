@@ -54,8 +54,11 @@ jobs:
       - name: Build docs
         run: gleam docs build
 
-      - name: Build Hex package
-        run: gleam export hex-tarball
+      - name: Check the Hex package
+        uses: arizona-framework/.github/.github/actions/check-package@cd7de4e63d5b08ad69406cc33471db7cb3029432 # main
+        with:
+          build: gleam export hex-tarball
+          package: build/wisp_roadrunner-*.tar
 
   test:
     name: Test (OTP ${{ matrix.otp }})
