@@ -37,8 +37,8 @@ packages = [
 exception = { version = ">= 2.1.1 and < 3.0.0" }
 gleam_erlang = { version = ">= 1.3.0 and < 2.0.0" }
 gleam_http = { version = ">= 4.5.0 and < 5.0.0" }
-gleam_otp = { version = ">= 1.3.0 and < 2.0.0" }
+gleam_otp = { version = "1.3.0" }
 gleam_stdlib = { version = ">= 1.0.0 and < 2.0.0" }
-gleeunit = { version = ">= 1.0.0 and < 2.0.0" }
-roadrunner_gleam = { version = ">= 0.3.0 and < 0.4.0" }
+gleeunit = { version = "1.11.0" }
+roadrunner_gleam = { version = "0.3.0" }
 wisp = { version = ">= 2.2.2 and < 3.0.0" }
