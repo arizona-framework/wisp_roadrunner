@@ -102,7 +102,13 @@ jobs:
         run: gleam deps download
 
       # The runner's curl has no HTTP/3, so the HTTP/3 tests run the quiche
-      # client in Docker, as roadrunner's interop job does.
+      # client in Docker, as roadrunner's interop job does. Its download and
+      # first start take seconds, which would count as those of a test.
+      - name: Get the HTTP/3 client
+        run: |
+          image=$(grep -om1 'cloudflare/quiche@sha256:[0-9a-f]*' test/wisp_roadrunner_test_ffi.erl)
+          docker run --rm "$image" quiche-client --help > /dev/null
+
       - name: Run tests
         run: gleam test
         env:

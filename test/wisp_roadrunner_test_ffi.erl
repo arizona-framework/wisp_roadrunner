@@ -117,9 +117,11 @@ quiche(Url, Method, Body) ->
         ] ++ BodyArgs ++ [Url]
     ).
 
+%% Docker can take over ten seconds to start the first container on a CI
+%% runner. gleeunit gives a whole test 50 seconds, so the limit stays below.
 docker(Args) ->
     ok = pull_quiche_once(),
-    run_docker(Args, 10000).
+    run_docker(Args, 30000).
 
 %% The first run on a fresh machine downloads the image, which can take
 %% longer than one request may: download it once first, with time to spare.
