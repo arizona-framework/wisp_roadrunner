@@ -101,6 +101,15 @@ jobs:
       - name: Get deps
         run: gleam deps download
 
+      # Gleam's flag counts warnings of Gleam code, the variable those of Erlang
+      # code, which differ between OTP versions. It would reach the dependencies
+      # too, so they are built before, and only this package once more.
+      - name: Compile without warnings
+        run: |
+          gleam build
+          rm -rf build/dev/erlang/wisp_roadrunner
+          ERL_COMPILER_OPTIONS='[warnings_as_errors]' gleam build --warnings-as-errors
+
       # The runner's curl has no HTTP/3, so the HTTP/3 tests run the quiche
       # client in Docker, as roadrunner's interop job does. Its download and
       # first start take seconds, which would count as those of a test.
