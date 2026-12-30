@@ -7,6 +7,7 @@ import gleam/list
 import gleam/otp/actor
 import gleam/string
 import roadrunner_gleam
+import roadrunner_gleam/tls
 import wisp
 import wisp_roadrunner
 
@@ -40,8 +41,7 @@ fn serve(name: String, test_body: fn(Int, Int) -> a) -> a {
     |> roadrunner_gleam.port(0)
     |> roadrunner_gleam.bind("127.0.0.1")
     |> roadrunner_gleam.name(name)
-    |> roadrunner_gleam.tls(certfile:, keyfile:)
-    |> roadrunner_gleam.http3
+    |> roadrunner_gleam.tls(tls.new(certfile:, keyfile:) |> tls.http3)
     |> roadrunner_gleam.start
   let assert Ok(quic_port) = roadrunner_gleam.listener_quic_port(listener)
   let result = test_body(roadrunner_gleam.listener_port(listener), quic_port)
